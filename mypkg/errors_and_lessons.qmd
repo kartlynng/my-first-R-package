@@ -1,0 +1,25 @@
+---
+title: "Errors & Lessons Learned"
+format: html
+---
+**Errors:**
+
+- When I tried to create a package using package.skeleton() by running:
+**package.skeleton(name = "mypkg", list = c("strsplit1"))**
+- I encountered an error stating that the object strsplit1 was not found. This occurred because although the function was written in the file strsplit1.R, package.skeleton() does not look at R script files. Instead, it only searches for objects that already exist in the current R session (Environment).
+- Since the function strsplit1 had not been loaded into the R environment, R could not find it.
+
+**Solutions:**
+- There are 2 ways to fix:
+1. Source the file first then make a package: source("strsplit1.R")
+2. Put the function directly in the console instead of creating a file.
+
+**Results and Observations:**
+- I chose option 1, and the package named **mypkg** was successfully created. 
+- When I ran source(), R loaded the function strsplit1 into the current session, so the function became available in memory and could be recognized by package.skeleton().
+- However, I will choose option 2 going forward, because if I create the function in a separate .R file first, that file becomes redundant once the package is created and must be deleted afterward.
+
+Note: Most people use **usethis and devtools** instead of package.skeleton()
+
+usethis::create_package("mypkg")
+usethis::use_r("strsplit1")

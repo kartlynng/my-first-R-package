@@ -1,0 +1,9 @@
+Package: mypkg
+Type: Package
+Title: Convert the list output to a character vector
+Version: 1.0
+Date: 2025-12-16
+Author: Kartlyn Nguyen
+Maintainer: Kartlyn Nguyen <kartlyn_ng@berkeley.edu>
+Description: The first trial of creating a package
+License: What license is it under?
